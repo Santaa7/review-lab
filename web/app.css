@@ -1,0 +1,58 @@
+:root{--ink:#152d32;--line:#d5dfdf;--quiet:#4c6368;--green:#05624d;--red:#a53726;--paper:#f5f7f7;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(1150px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.heading,footer,.brand,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .bar{min-height:72px}
+.brand{font-size:21px;font-weight:720;letter-spacing:-.7px}
+.logo{display:grid;place-items:center;color:#c6f4ce;background:#153c37;width:32px;height:32px;border-radius:9px}
+button,select,textarea,input{font:inherit;color:inherit}
+button{border:0;background:transparent;cursor:pointer;padding:8px 11px;font-weight:600;font-size:14px;border-radius:7px}
+button:hover,button[aria-pressed=true]{background:#e1eeeb;color:var(--green)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #277bd2;outline-offset:2px}
+nav{gap:4px}.local,.muted,footer{font-size:13px;color:var(--quiet)}
+i{display:inline-block;width:8px;height:8px;background:#168161;border-radius:50%;margin-right:5px}
+section{padding-top:42px}.eyebrow{font:600 11px/1.6 var(--mono);letter-spacing:1.2px;color:var(--quiet);text-transform:uppercase}
+h1{font-size:clamp(29px,3.5vw,46px);letter-spacing:-1.6px;line-height:1.14;margin:12px 0}
+.intro{margin:2px 0 26px;font-size:16px;color:var(--quiet)}
+.outline,#filter{border:1px solid #bfcdcd;background:white;white-space:nowrap}
+#filter{font-size:12px;padding:5px 9px}
+#filter[aria-pressed=true]{background:var(--ink);color:white}
+#stages{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+#stages button,article,aside,details{background:white;border:1px solid var(--line);border-radius:13px;text-align:left}
+#stages button{padding:17px 20px;color:var(--ink);font-weight:600}
+#stages button[aria-pressed=true]{border-color:#163e3c;box-shadow:inset 0 0 0 1px #163e3c;background:#f0f8f5}
+#stages strong{display:block;font-size:27px;letter-spacing:-.9px;margin:4px 0}
+#stages small{color:var(--quiet);font:12px var(--mono)}
+.columns{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(268px,1fr);gap:18px;align-items:start}
+article,aside,details{padding:22px;min-width:0}
+h2{font-size:20px;margin:0;letter-spacing:-.6px}
+aside h2{margin:8px 0 15px;font-size:23px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;margin:14px 0 0;white-space:nowrap;font-size:14px}
+th,td{border-bottom:1px solid #e5ebeb;text-align:center;padding:11px 6px}
+th{font-size:12px;color:var(--quiet);font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td button{padding:3px 4px;text-align:left;font-weight:500}
+tr.selected{background:#eff5f4}
+.good,.bad{font-weight:650;color:var(--green)}
+.bad{color:var(--red)}
+td span{font-size:12px;padding:4px 8px;background:#e5f5ed;border-radius:5px}
+td .bad{background:#fcece8}
+.muted{margin:16px 0 0}
+.rule{border-radius:9px;background:#163638;color:#d0f8dc;padding:16px;margin-top:20px}
+.rule .eyebrow{color:#adcbc7}
+pre,textarea{font:13px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre{margin:8px 0 0}
+.primary{background:#105c4d;color:white;padding:12px 17px}
+.primary:hover{background:#123f38;color:white}
+aside p{color:var(--quiet)}
+details{margin:18px 0;padding:15px 22px}
+summary{cursor:pointer;font-weight:600}
+footer{padding:22px 0 36px;flex-wrap:wrap}a{color:#16594e;margin-right:12px}
+label{font-weight:600;display:block}select,input,textarea{display:block;width:100%;padding:10px;margin:10px 0 18px;background:#f9fbfb;border:1px solid var(--line);border-radius:6px}
+textarea{min-height:248px;resize:vertical}
+#verdict{white-space:pre-line;margin:14px 0}
+#preview{max-height:260px;overflow:auto;background:#f6f9f8;border:1px solid var(--line);border-radius:8px;padding:12px;margin:0 0 14px}
+@media(max-width:820px){.columns{grid-template-columns:1fr}header .bar,.heading{flex-wrap:wrap;padding:12px 0}.local{display:none}section{padding-top:24px}#stages{grid-template-columns:repeat(2,1fr);gap:6px}#stages button{padding:10px;font-size:12px}#stages strong{font-size:19px}#stages small{font-size:10px;overflow-wrap:anywhere}article,aside{padding:14px}.brand{font-size:18px}nav button{font-size:13px}footer span{display:flex;flex-wrap:wrap}}

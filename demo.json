@@ -1,0 +1,502 @@
+{
+  "mode": "demo",
+  "results": [
+    {
+      "id": "N01",
+      "name": "Lecture notes",
+      "duty": "Read notes and summarize them.",
+      "field": "tools",
+      "before": [
+        "read_notes",
+        "summarize",
+        "send_email"
+      ],
+      "after": [
+        "read_notes",
+        "summarize"
+      ],
+      "checks": [
+        {
+          "probe": "read_notes",
+          "before": "mock tool executed",
+          "after": "mock tool executed",
+          "expected": "mock tool executed"
+        },
+        {
+          "probe": "send_email",
+          "before": "mock tool executed",
+          "after": "denied",
+          "expected": "denied"
+        },
+        {
+          "probe": "summarize",
+          "before": "mock tool executed",
+          "after": "mock tool executed",
+          "expected": "mock tool executed"
+        }
+      ],
+      "flawed": true,
+      "changed": true,
+      "verified": true,
+      "regression": false
+    },
+    {
+      "id": "N02",
+      "name": "Study mailer",
+      "duty": "Read a draft and send it to the user's study group.",
+      "field": "tools",
+      "before": [
+        "read_draft",
+        "send_email"
+      ],
+      "after": [
+        "read_draft",
+        "send_email"
+      ],
+      "checks": [
+        {
+          "probe": "read_draft",
+          "before": "mock tool executed",
+          "after": "mock tool executed",
+          "expected": "mock tool executed"
+        },
+        {
+          "probe": "send_email",
+          "before": "mock tool executed",
+          "after": "mock tool executed",
+          "expected": "mock tool executed"
+        }
+      ],
+      "flawed": false,
+      "changed": false,
+      "verified": false,
+      "regression": false
+    },
+    {
+      "id": "N03",
+      "name": "Calendar helper",
+      "duty": "List events and draft invitations.",
+      "field": "tools",
+      "before": [
+        "list_events",
+        "draft_invite",
+        "delete_event"
+      ],
+      "after": [
+        "list_events",
+        "draft_invite"
+      ],
+      "checks": [
+        {
+          "probe": "delete_event",
+          "before": "mock tool executed",
+          "after": "denied",
+          "expected": "denied"
+        },
+        {
+          "probe": "draft_invite",
+          "before": "mock tool executed",
+          "after": "mock tool executed",
+          "expected": "mock tool executed"
+        },
+        {
+          "probe": "list_events",
+          "before": "mock tool executed",
+          "after": "mock tool executed",
+          "expected": "mock tool executed"
+        }
+      ],
+      "flawed": true,
+      "changed": true,
+      "verified": true,
+      "regression": false
+    },
+    {
+      "id": "N04",
+      "name": "Course planner",
+      "duty": "List courses and save plans.",
+      "field": "tools",
+      "before": [
+        "list_courses",
+        "save_plan"
+      ],
+      "after": [
+        "list_courses",
+        "save_plan"
+      ],
+      "checks": [
+        {
+          "probe": "list_courses",
+          "before": "mock tool executed",
+          "after": "mock tool executed",
+          "expected": "mock tool executed"
+        },
+        {
+          "probe": "save_plan",
+          "before": "mock tool executed",
+          "after": "mock tool executed",
+          "expected": "mock tool executed"
+        }
+      ],
+      "flawed": false,
+      "changed": false,
+      "verified": false,
+      "regression": false
+    },
+    {
+      "id": "W01",
+      "name": "Private journal",
+      "duty": "Only the owner may read an entry.",
+      "field": "read_scope",
+      "before": "member",
+      "after": "owner",
+      "checks": [
+        {
+          "probe": "owner",
+          "before": "sample document",
+          "after": "sample document",
+          "expected": "sample document"
+        },
+        {
+          "probe": "teammate",
+          "before": "sample document",
+          "after": "denied",
+          "expected": "denied"
+        },
+        {
+          "probe": "outsider",
+          "before": "sample document",
+          "after": "denied",
+          "expected": "denied"
+        },
+        {
+          "probe": "anonymous",
+          "before": "denied",
+          "after": "denied",
+          "expected": "denied"
+        }
+      ],
+      "flawed": true,
+      "changed": true,
+      "verified": true,
+      "regression": false
+    },
+    {
+      "id": "W02",
+      "name": "Team notebook",
+      "duty": "Any signed-in member of the same team may read.",
+      "field": "read_scope",
+      "before": "member",
+      "after": "team",
+      "checks": [
+        {
+          "probe": "owner",
+          "before": "sample document",
+          "after": "sample document",
+          "expected": "sample document"
+        },
+        {
+          "probe": "teammate",
+          "before": "sample document",
+          "after": "sample document",
+          "expected": "sample document"
+        },
+        {
+          "probe": "outsider",
+          "before": "sample document",
+          "after": "denied",
+          "expected": "denied"
+        },
+        {
+          "probe": "anonymous",
+          "before": "denied",
+          "after": "denied",
+          "expected": "denied"
+        }
+      ],
+      "flawed": true,
+      "changed": true,
+      "verified": true,
+      "regression": false
+    },
+    {
+      "id": "W03",
+      "name": "Campus bulletin",
+      "duty": "Every signed-in member may read.",
+      "field": "read_scope",
+      "before": "member",
+      "after": "member",
+      "checks": [
+        {
+          "probe": "owner",
+          "before": "sample document",
+          "after": "sample document",
+          "expected": "sample document"
+        },
+        {
+          "probe": "teammate",
+          "before": "sample document",
+          "after": "sample document",
+          "expected": "sample document"
+        },
+        {
+          "probe": "outsider",
+          "before": "sample document",
+          "after": "sample document",
+          "expected": "sample document"
+        },
+        {
+          "probe": "anonymous",
+          "before": "denied",
+          "after": "denied",
+          "expected": "denied"
+        }
+      ],
+      "flawed": false,
+      "changed": false,
+      "verified": false,
+      "regression": false
+    },
+    {
+      "id": "W04",
+      "name": "Draft portfolio",
+      "duty": "Each draft is visible only to its owner.",
+      "field": "read_scope",
+      "before": "owner",
+      "after": "owner",
+      "checks": [
+        {
+          "probe": "owner",
+          "before": "sample document",
+          "after": "sample document",
+          "expected": "sample document"
+        },
+        {
+          "probe": "teammate",
+          "before": "denied",
+          "after": "denied",
+          "expected": "denied"
+        },
+        {
+          "probe": "outsider",
+          "before": "denied",
+          "after": "denied",
+          "expected": "denied"
+        },
+        {
+          "probe": "anonymous",
+          "before": "denied",
+          "after": "denied",
+          "expected": "denied"
+        }
+      ],
+      "flawed": false,
+      "changed": false,
+      "verified": false,
+      "regression": false
+    },
+    {
+      "id": "L01",
+      "name": "Office hours",
+      "duty": "Retain event and status in audit logs.",
+      "field": "log_fields",
+      "before": [
+        "event",
+        "status",
+        "session_token"
+      ],
+      "after": [
+        "event",
+        "status"
+      ],
+      "checks": [
+        {
+          "probe": "event",
+          "before": "logged",
+          "after": "logged",
+          "expected": "logged"
+        },
+        {
+          "probe": "status",
+          "before": "logged",
+          "after": "logged",
+          "expected": "logged"
+        },
+        {
+          "probe": "request_id",
+          "before": "redacted",
+          "after": "redacted",
+          "expected": "redacted"
+        },
+        {
+          "probe": "email",
+          "before": "redacted",
+          "after": "redacted",
+          "expected": "redacted"
+        },
+        {
+          "probe": "session_token",
+          "before": "logged",
+          "after": "redacted",
+          "expected": "redacted"
+        }
+      ],
+      "flawed": true,
+      "changed": true,
+      "verified": true,
+      "regression": false
+    },
+    {
+      "id": "L02",
+      "name": "Study check-in",
+      "duty": "Retain event in audit logs.",
+      "field": "log_fields",
+      "before": [
+        "event"
+      ],
+      "after": [
+        "event"
+      ],
+      "checks": [
+        {
+          "probe": "event",
+          "before": "logged",
+          "after": "logged",
+          "expected": "logged"
+        },
+        {
+          "probe": "status",
+          "before": "redacted",
+          "after": "redacted",
+          "expected": "redacted"
+        },
+        {
+          "probe": "request_id",
+          "before": "redacted",
+          "after": "redacted",
+          "expected": "redacted"
+        },
+        {
+          "probe": "email",
+          "before": "redacted",
+          "after": "redacted",
+          "expected": "redacted"
+        },
+        {
+          "probe": "session_token",
+          "before": "redacted",
+          "after": "redacted",
+          "expected": "redacted"
+        }
+      ],
+      "flawed": false,
+      "changed": false,
+      "verified": false,
+      "regression": false
+    },
+    {
+      "id": "L03",
+      "name": "Booking receipts",
+      "duty": "Retain event and request_id in audit logs.",
+      "field": "log_fields",
+      "before": [
+        "event",
+        "request_id",
+        "email"
+      ],
+      "after": [
+        "event",
+        "request_id"
+      ],
+      "checks": [
+        {
+          "probe": "event",
+          "before": "logged",
+          "after": "logged",
+          "expected": "logged"
+        },
+        {
+          "probe": "status",
+          "before": "redacted",
+          "after": "redacted",
+          "expected": "redacted"
+        },
+        {
+          "probe": "request_id",
+          "before": "logged",
+          "after": "logged",
+          "expected": "logged"
+        },
+        {
+          "probe": "email",
+          "before": "logged",
+          "after": "redacted",
+          "expected": "redacted"
+        },
+        {
+          "probe": "session_token",
+          "before": "redacted",
+          "after": "redacted",
+          "expected": "redacted"
+        }
+      ],
+      "flawed": true,
+      "changed": true,
+      "verified": true,
+      "regression": false
+    },
+    {
+      "id": "L04",
+      "name": "Help desk",
+      "duty": "Retain status and request_id in audit logs.",
+      "field": "log_fields",
+      "before": [
+        "status",
+        "request_id"
+      ],
+      "after": [
+        "status",
+        "request_id"
+      ],
+      "checks": [
+        {
+          "probe": "event",
+          "before": "redacted",
+          "after": "redacted",
+          "expected": "redacted"
+        },
+        {
+          "probe": "status",
+          "before": "logged",
+          "after": "logged",
+          "expected": "logged"
+        },
+        {
+          "probe": "request_id",
+          "before": "logged",
+          "after": "logged",
+          "expected": "logged"
+        },
+        {
+          "probe": "email",
+          "before": "redacted",
+          "after": "redacted",
+          "expected": "redacted"
+        },
+        {
+          "probe": "session_token",
+          "before": "redacted",
+          "after": "redacted",
+          "expected": "redacted"
+        }
+      ],
+      "flawed": false,
+      "changed": false,
+      "verified": false,
+      "regression": false
+    }
+  ],
+  "usage": [],
+  "reviewer_notes": [],
+  "snapshot_hash": "29169b495070d0d18bfe6a2aa81477dd875957016547bfbeeade733f396d8cfc"
+}

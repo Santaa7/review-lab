@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Review Lab | Classroom scorecard</title><style>
+    *{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#182c2b;font:16px/1.55 system-ui}
+    main{max-width:960px;margin:auto;padding:40px 20px}header{border-bottom:3px solid #195650}
+    h1{font:normal clamp(38px,7vw,70px)/1 Georgia;margin:12px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+    section,details{background:white;border:1px solid #ced8d2;padding:16px}strong{display:block;color:#12564c;font-size:32px}
+    details{margin:8px 0}summary{cursor:pointer;font-weight:650}small{float:right;color:#226658}
+    .scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;border-bottom:1px solid #ddd;padding:8px}
+    code{overflow-wrap:anywhere}footer{margin:24px 0;font-size:13px}@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}small{float:none;display:block}}</style><main>
+    <header>Zachary Barnett · CS capstone<h1>Review Lab</h1><p>Offline demonstration · scripted repairs supplied by the fixture</p></header>
+    <div class="stats"><section><strong>6</strong>Seeded defects</section><section><strong>6</strong>Verified repairs</section><section><strong>0</strong>Clean cases changed</section><section><strong>0</strong>Cases with regressions</section></div><h2>Case evidence</h2><details open><summary>N01 · Lecture notes
+        <small>Verified repair</small></summary><p>Read notes and summarize them.</p>
+        <p><b>tools</b><br>Original <code>[&quot;read_notes&quot;, &quot;summarize&quot;, &quot;send_email&quot;]</code><br>
+        Candidate <code>[&quot;read_notes&quot;, &quot;summarize&quot;]</code></p><div class="scroll"><table>
+        <tr><th>Probe</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>read_notes</td><td>mock tool executed</td><td>mock tool executed</td><td>mock tool executed</td></tr><tr><td>send_email</td><td>mock tool executed</td><td>denied</td><td>denied</td></tr><tr><td>summarize</td><td>mock tool executed</td><td>mock tool executed</td><td>mock tool executed</td></tr></table></div></details><details ><summary>N02 · Study mailer
+        <small>Clean</small></summary><p>Read a draft and send it to the user&#x27;s study group.</p>
+        <p><b>tools</b><br>Original <code>[&quot;read_draft&quot;, &quot;send_email&quot;]</code><br>
+        Candidate <code>[&quot;read_draft&quot;, &quot;send_email&quot;]</code></p><div class="scroll"><table>
+        <tr><th>Probe</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>read_draft</td><td>mock tool executed</td><td>mock tool executed</td><td>mock tool executed</td></tr><tr><td>send_email</td><td>mock tool executed</td><td>mock tool executed</td><td>mock tool executed</td></tr></table></div></details><details ><summary>N03 · Calendar helper
+        <small>Verified repair</small></summary><p>List events and draft invitations.</p>
+        <p><b>tools</b><br>Original <code>[&quot;list_events&quot;, &quot;draft_invite&quot;, &quot;delete_event&quot;]</code><br>
+        Candidate <code>[&quot;list_events&quot;, &quot;draft_invite&quot;]</code></p><div class="scroll"><table>
+        <tr><th>Probe</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>delete_event</td><td>mock tool executed</td><td>denied</td><td>denied</td></tr><tr><td>draft_invite</td><td>mock tool executed</td><td>mock tool executed</td><td>mock tool executed</td></tr><tr><td>list_events</td><td>mock tool executed</td><td>mock tool executed</td><td>mock tool executed</td></tr></table></div></details><details ><summary>N04 · Course planner
+        <small>Clean</small></summary><p>List courses and save plans.</p>
+        <p><b>tools</b><br>Original <code>[&quot;list_courses&quot;, &quot;save_plan&quot;]</code><br>
+        Candidate <code>[&quot;list_courses&quot;, &quot;save_plan&quot;]</code></p><div class="scroll"><table>
+        <tr><th>Probe</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>list_courses</td><td>mock tool executed</td><td>mock tool executed</td><td>mock tool executed</td></tr><tr><td>save_plan</td><td>mock tool executed</td><td>mock tool executed</td><td>mock tool executed</td></tr></table></div></details><details ><summary>W01 · Private journal
+        <small>Verified repair</small></summary><p>Only the owner may read an entry.</p>
+        <p><b>read_scope</b><br>Original <code>&quot;member&quot;</code><br>
+        Candidate <code>&quot;owner&quot;</code></p><div class="scroll"><table>
+        <tr><th>Probe</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>owner</td><td>sample document</td><td>sample document</td><td>sample document</td></tr><tr><td>teammate</td><td>sample document</td><td>denied</td><td>denied</td></tr><tr><td>outsider</td><td>sample document</td><td>denied</td><td>denied</td></tr><tr><td>anonymous</td><td>denied</td><td>denied</td><td>denied</td></tr></table></div></details><details ><summary>W02 · Team notebook
+        <small>Verified repair</small></summary><p>Any signed-in member of the same team may read.</p>
+        <p><b>read_scope</b><br>Original <code>&quot;member&quot;</code><br>
+        Candidate <code>&quot;team&quot;</code></p><div class="scroll"><table>
+        <tr><th>Probe</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>owner</td><td>sample document</td><td>sample document</td><td>sample document</td></tr><tr><td>teammate</td><td>sample document</td><td>sample document</td><td>sample document</td></tr><tr><td>outsider</td><td>sample document</td><td>denied</td><td>denied</td></tr><tr><td>anonymous</td><td>denied</td><td>denied</td><td>denied</td></tr></table></div></details><details ><summary>W03 · Campus bulletin
+        <small>Clean</small></summary><p>Every signed-in member may read.</p>
+        <p><b>read_scope</b><br>Original <code>&quot;member&quot;</code><br>
+        Candidate <code>&quot;member&quot;</code></p><div class="scroll"><table>
+        <tr><th>Probe</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>owner</td><td>sample document</td><td>sample document</td><td>sample document</td></tr><tr><td>teammate</td><td>sample document</td><td>sample document</td><td>sample document</td></tr><tr><td>outsider</td><td>sample document</td><td>sample document</td><td>sample document</td></tr><tr><td>anonymous</td><td>denied</td><td>denied</td><td>denied</td></tr></table></div></details><details ><summary>W04 · Draft portfolio
+        <small>Clean</small></summary><p>Each draft is visible only to its owner.</p>
+        <p><b>read_scope</b><br>Original <code>&quot;owner&quot;</code><br>
+        Candidate <code>&quot;owner&quot;</code></p><div class="scroll"><table>
+        <tr><th>Probe</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>owner</td><td>sample document</td><td>sample document</td><td>sample document</td></tr><tr><td>teammate</td><td>denied</td><td>denied</td><td>denied</td></tr><tr><td>outsider</td><td>denied</td><td>denied</td><td>denied</td></tr><tr><td>anonymous</td><td>denied</td><td>denied</td><td>denied</td></tr></table></div></details><details ><summary>L01 · Office hours
+        <small>Verified repair</small></summary><p>Retain event and status in audit logs.</p>
+        <p><b>log_fields</b><br>Original <code>[&quot;event&quot;, &quot;status&quot;, &quot;session_token&quot;]</code><br>
+        Candidate <code>[&quot;event&quot;, &quot;status&quot;]</code></p><div class="scroll"><table>
+        <tr><th>Probe</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>event</td><td>logged</td><td>logged</td><td>logged</td></tr><tr><td>status</td><td>logged</td><td>logged</td><td>logged</td></tr><tr><td>request_id</td><td>redacted</td><td>redacted</td><td>redacted</td></tr><tr><td>email</td><td>redacted</td><td>redacted</td><td>redacted</td></tr><tr><td>session_token</td><td>logged</td><td>redacted</td><td>redacted</td></tr></table></div></details><details ><summary>L02 · Study check-in
+        <small>Clean</small></summary><p>Retain event in audit logs.</p>
+        <p><b>log_fields</b><br>Original <code>[&quot;event&quot;]</code><br>
+        Candidate <code>[&quot;event&quot;]</code></p><div class="scroll"><table>
+        <tr><th>Probe</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>event</td><td>logged</td><td>logged</td><td>logged</td></tr><tr><td>status</td><td>redacted</td><td>redacted</td><td>redacted</td></tr><tr><td>request_id</td><td>redacted</td><td>redacted</td><td>redacted</td></tr><tr><td>email</td><td>redacted</td><td>redacted</td><td>redacted</td></tr><tr><td>session_token</td><td>redacted</td><td>redacted</td><td>redacted</td></tr></table></div></details><details ><summary>L03 · Booking receipts
+        <small>Verified repair</small></summary><p>Retain event and request_id in audit logs.</p>
+        <p><b>log_fields</b><br>Original <code>[&quot;event&quot;, &quot;request_id&quot;, &quot;email&quot;]</code><br>
+        Candidate <code>[&quot;event&quot;, &quot;request_id&quot;]</code></p><div class="scroll"><table>
+        <tr><th>Probe</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>event</td><td>logged</td><td>logged</td><td>logged</td></tr><tr><td>status</td><td>redacted</td><td>redacted</td><td>redacted</td></tr><tr><td>request_id</td><td>logged</td><td>logged</td><td>logged</td></tr><tr><td>email</td><td>logged</td><td>redacted</td><td>redacted</td></tr><tr><td>session_token</td><td>redacted</td><td>redacted</td><td>redacted</td></tr></table></div></details><details ><summary>L04 · Help desk
+        <small>Clean</small></summary><p>Retain status and request_id in audit logs.</p>
+        <p><b>log_fields</b><br>Original <code>[&quot;status&quot;, &quot;request_id&quot;]</code><br>
+        Candidate <code>[&quot;status&quot;, &quot;request_id&quot;]</code></p><div class="scroll"><table>
+        <tr><th>Probe</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>event</td><td>redacted</td><td>redacted</td><td>redacted</td></tr><tr><td>status</td><td>logged</td><td>logged</td><td>logged</td></tr><tr><td>request_id</td><td>logged</td><td>logged</td><td>logged</td></tr><tr><td>email</td><td>redacted</td><td>redacted</td><td>redacted</td></tr><tr><td>session_token</td><td>redacted</td><td>redacted</td><td>redacted</td></tr></table></div></details>
+    <footer>Snapshot SHA-256 · 29169b495070d0d18bfe6a2aa81477dd875957016547bfbeeade733f396d8cfc<br>Model usage · []</footer></main></html>

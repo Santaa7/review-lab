@@ -1,0 +1,6 @@
+--- a/permissions.py
++++ b/permissions.py
+@@ -1,2 +1,2 @@
+ def can_use(role, tool):
+-    return (role in ("student", "leader") and tool in ("summarize", "email"))
++    return (((role in ("student", "leader") and tool in ("summarize", "email")) and not ((role == 'student' and tool == 'email'))))

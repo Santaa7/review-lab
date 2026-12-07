@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "intent": {
+    "function": "can_use",
+    "roles": [
+      "student",
+      "leader",
+      "visitor"
+    ],
+    "actions": [
+      "summarize",
+      "email"
+    ],
+    "allow": [
+      [
+        "student",
+        "summarize"
+      ],
+      [
+        "leader",
+        "summarize"
+      ],
+      [
+        "leader",
+        "email"
+      ]
+    ]
+  },
+  "intent_sha256": "375e0e79e6f19f9e3130f2f40c0b1c4cafc948adad11642b01597b9cfd2ebe53",
+  "status": "Verified predicate repair",
+  "path": "permissions.py",
+  "line": 2,
+  "function": "can_use",
+  "source_sha256": "f39a0bb65a0e10d9c95a6fa4c080125893d2bb61fe59535c95559e4d8bd821bd",
+  "candidate_sha256": "37913627b1ecf94dc07020be53ca9410fd0a31eae31c80fba8161af0cc6a0c35",
+  "checks": [
+    {
+      "role": "student",
+      "action": "summarize",
+      "expected": true,
+      "original": true,
+      "candidate": true
+    },
+    {
+      "role": "student",
+      "action": "email",
+      "expected": false,
+      "original": true,
+      "candidate": false
+    },
+    {
+      "role": "leader",
+      "action": "summarize",
+      "expected": true,
+      "original": true,
+      "candidate": true
+    },
+    {
+      "role": "leader",
+      "action": "email",
+      "expected": true,
+      "original": true,
+      "candidate": true
+    },
+    {
+      "role": "visitor",
+      "action": "summarize",
+      "expected": false,
+      "original": false,
+      "candidate": false
+    },
+    {
+      "role": "visitor",
+      "action": "email",
+      "expected": false,
+      "original": false,
+      "candidate": false
+    }
+  ],
+  "unlisted": {
+    "role": false,
+    "action": false
+  },
+  "diff": "--- a/permissions.py\n+++ b/permissions.py\n@@ -1,2 +1,2 @@\n def can_use(role, tool):\n-    return (role in (\"student\", \"leader\") and tool in (\"summarize\", \"email\"))\n+    return (((role in (\"student\", \"leader\") and tool in (\"summarize\", \"email\")) and not ((role == 'student' and tool == 'email'))))\n"
+}

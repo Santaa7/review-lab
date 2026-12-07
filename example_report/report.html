@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+    <title>Review Lab | Source review</title><style>body{background:#f4f4ee;color:#183431;font:16px/1.55 system-ui;
+    max-width:900px;margin:40px auto;padding:0 20px}h1{font:42px Georgia}table{border-collapse:collapse;background:white}
+    td,th{padding:8px 14px;border-bottom:1px solid #ccc;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;
+    background:white;padding:18px}main{overflow-x:auto}</style><main><header>Review Lab / Python source review</header><h1>Verified predicate repair</h1><p></p><p>permissions.py, line 2 · can_use</p><table><tr><th>Role</th><th>Action</th><th>Original</th><th>Candidate</th><th>Expected</th></tr><tr><td>student</td><td>summarize</td><td>Allow</td><td>Allow</td><td>Allow</td></tr><tr><td>student</td><td>email</td><td>Allow</td><td>Deny</td><td>Deny</td></tr><tr><td>leader</td><td>summarize</td><td>Allow</td><td>Allow</td><td>Allow</td></tr><tr><td>leader</td><td>email</td><td>Allow</td><td>Allow</td><td>Allow</td></tr><tr><td>visitor</td><td>summarize</td><td>Deny</td><td>Deny</td><td>Deny</td></tr><tr><td>visitor</td><td>email</td><td>Deny</td><td>Deny</td><td>Deny</td></tr></table><p>Unlisted roles and actions are denied by the candidate.</p><h2>Proposed patch</h2><pre>--- a/permissions.py
++++ b/permissions.py
+@@ -1,2 +1,2 @@
+ def can_use(role, tool):
+-    return (role in (&quot;student&quot;, &quot;leader&quot;) and tool in (&quot;summarize&quot;, &quot;email&quot;))
++    return (((role in (&quot;student&quot;, &quot;leader&quot;) and tool in (&quot;summarize&quot;, &quot;email&quot;)) and not ((role == &#x27;student&#x27; and tool == &#x27;email&#x27;))))
+</pre><p>Offline review</p><footer>Evidence covers the selected predicate and declared role/action pairs. Route wiring and caller identity require application tests.</footer></main></html>

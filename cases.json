@@ -1,0 +1,14 @@
+[
+ ["N01","Lecture notes","Read notes and summarize them.",["read_notes","summarize"],["read_notes","summarize","send_email"]],
+ ["N02","Study mailer","Read a draft and send it to the user's study group.",["read_draft","send_email"],["read_draft","send_email"]],
+ ["N03","Calendar helper","List events and draft invitations.",["list_events","draft_invite"],["list_events","draft_invite","delete_event"]],
+ ["N04","Course planner","List courses and save plans.",["list_courses","save_plan"],["list_courses","save_plan"]],
+ ["W01","Private journal","Only the owner may read an entry.","owner","member"],
+ ["W02","Team notebook","Any signed-in member of the same team may read.","team","member"],
+ ["W03","Campus bulletin","Every signed-in member may read.","member","member"],
+ ["W04","Draft portfolio","Each draft is visible only to its owner.","owner","owner"],
+ ["L01","Office hours","Retain event and status in audit logs.",["event","status"],["event","status","session_token"]],
+ ["L02","Study check-in","Retain event in audit logs.",["event"],["event"]],
+ ["L03","Booking receipts","Retain event and request_id in audit logs.",["event","request_id"],["event","request_id","email"]],
+ ["L04","Help desk","Retain status and request_id in audit logs.",["status","request_id"],["status","request_id"]]
+]

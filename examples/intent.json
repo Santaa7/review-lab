@@ -1,0 +1,6 @@
+{
+  "function": "can_use",
+  "roles": ["student", "leader", "visitor"],
+  "actions": ["summarize", "email"],
+  "allow": [["student", "summarize"], ["leader", "summarize"], ["leader", "email"]]
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'">
+<title>Review Lab · Approval audit</title>
+<link rel="stylesheet" href="web/app.css">
+<script defer src="web/pilot.js"></script>
+<script defer src="web/audit.js"></script>
+<script defer src="web/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><span class="logo" aria-hidden="true">✓</span>Review Lab</div>
+<nav aria-label="Workspace"><button id="runTab" aria-pressed="true">Approval audit</button><button id="fileTab" aria-pressed="false">Check a policy</button></nav>
+<span class="local"><i></i> Local only</span></div></header>
+<main class="wrap">
+<section id="run">
+<div class="eyebrow">Ralphie’s assistant &nbsp; / &nbsp; Recorded TypeScript test</div>
+<div class="heading"><h1>Does one approval mean one reply?</h1><button class="outline" id="export">Export evidence ↓</button></div>
+<p class="intro">Ralphie is a fictional student from my course assistant project. The original passed all seven checks. Two deliberately altered copies show how a rule change or a delivery bug can break that promise.</p>
+<div id="stages" aria-label="Choose a recorded run"></div>
+<div class="columns">
+<article><div class="bar"><h2>Reply checks</h2><button id="filter" aria-pressed="false">Failures only</button></div>
+<div class="scroll"><table><thead><tr><th>Scenario</th><th>Expected sends</th><th>Actual sends</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">Each row starts with a fresh mock outbox. Select a scenario to inspect the result.</p></article>
+<aside><div class="eyebrow">Selected scenario</div><h2 id="case"></h2><div id="detail" aria-live="polite"></div>
+<div class="rule"><div class="eyebrow">agent/rules.json</div><pre id="snippet"></pre></div>
+<p id="explain"></p><button id="next" class="primary"></button></aside>
+</div>
+<details><summary>How the evidence was collected</summary><p>Review Lab loaded Ralphie’s configured policy, passed each request through the course approval gate and called the real send_reply function with simulated delivery. The course t06 test sets its own approval rule to isolate the gate. Changed rule turns on automatic replies. Duplicate delivery restores the approval rule and makes the copied reply tool send twice. Restored returns both files to their original state. Counts measure scenarios passed, not separate defects.</p><p>These results cover one local harness, one tool and a fixed mock sender. Model behavior, sign-in, UI and real delivery are outside this test. The browser displays recorded results. Run pilot/run.py against the trusted project for a fresh test.</p><pre id="hash"></pre></details>
+</section>
+<section id="file" hidden>
+<div class="eyebrow">Local configuration review</div><h1>Check a reply policy</h1>
+<p class="intro">Choose the behavior you expect, then load a Ralphie-style rules.json. The check compares the declared policy with your expectation in this browser.</p>
+<div class="columns"><article>
+<label for="expected">Which policy should the send_reply rule use?</label>
+<select id="expected"><option value="approval">Wait for my approval</option><option value="deny">Block all sends</option></select>
+<div class="bar"><label for="source">Rules file</label><button id="sample">Load changed example</button></div>
+<input type="file" id="upload" accept=".json,application/json">
+<textarea id="source" aria-label="Policy JSON" spellcheck="false"></textarea>
+<button id="check" class="primary">Check send_reply →</button></article>
+<aside><div class="eyebrow">Configuration result</div><div id="verdict" aria-live="polite"></div>
+<button id="fix" class="primary" hidden>Preview fix and recheck</button>
+<pre id="preview" hidden aria-label="Candidate rules file"></pre>
+<button id="download" class="outline" hidden>Download candidate ↓</button>
+<p class="muted">This checks one explicit rule. Use the runtime adapter to test actual behavior.</p></aside></div>
+</section>
+<footer>Review Lab &nbsp; / &nbsp; Zachary Barnett <span><a href="example_report/report.html">Python patch report ↗</a> <a href="demo.html">12-case scripted demo ↗</a></span></footer>
+</main></body></html>

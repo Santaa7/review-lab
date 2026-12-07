@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Lab | Define permissions</title>
+<style>*{box-sizing:border-box}body{max-width:800px;margin:45px auto;padding:0 22px;color:#183431;background:#f4f4ee;font:16px/1.55 system-ui}h1{font:42px Georgia}input,button{font:inherit}label{display:block;margin-top:12px}input[type=text]{width:100%;padding:8px}button{background:#14564b;color:white;border:0;padding:9px 15px;margin:16px 5px 4px 0;cursor:pointer}th,td{padding:8px;text-align:left;border-bottom:1px solid #ccd5d1}table{background:white;border-collapse:collapse}code{overflow-wrap:anywhere}#matrix{overflow:auto}</style>
+<h1>Define permissions</h1><p>Name the Python function that decides whether a role can use a tool. Use parameters named (role, tool) or (role, action), in that order.</p>
+<label>Function name <input type="text" id="fn" value="can_use"></label>
+<label>Roles, separated by commas <input type="text" id="roles" value="student, leader, visitor"></label>
+<label>Actions, separated by commas <input type="text" id="actions" value="summarize, email"></label>
+<button id="build">Build permission table</button><p id="notice" role="status"></p><div id="matrix"></div>
+<button id="save" disabled>Download intent.json</button>
+<p>From the ReviewLab folder, run <code>python3 source_review.py PROJECT_FOLDER intent.json --out review-result</code>. You can also use a project ZIP. Open review-result/report.html.</p>
+<script>
+const el=id=>document.getElementById(id);
+let contract;
+function names(id){
+ const list=el(id).value.split(',').map(v=>v.trim());
+ if(list.length>32 || new Set(list).size!==list.length || list.some(v=>!/^[a-zA-Z0-9_.-]{1,60}$/.test(v))) throw Error('Use 1–32 unique identifiers per list, with letters, numbers, dots, dashes or underscores.');
+ return list;
+}
+function invalidate(){contract=null;el('matrix').replaceChildren();el('save').disabled=true;el('notice').textContent='Build the table to confirm these inputs.'}
+for(const id of ['roles','actions','fn'])el(id).addEventListener('input',invalidate);
+el('build').onclick=()=>{
+ invalidate();
+ try{
+ const fn=el('fn').value.trim();if(!/^[A-Za-z_][A-Za-z_0-9]*$/.test(fn))throw Error('Enter a Python function name.');
+ contract={function:fn,roles:names('roles'),actions:names('actions')};
+ const table=document.createElement('table'),header=table.insertRow();
+ for(const title of ['Role',...contract.actions]){const th=document.createElement('th');th.textContent=title;header.append(th)}
+ contract.roles.forEach(role=>{const row=table.insertRow();row.insertCell().textContent=role;contract.actions.forEach(action=>{
+ const box=document.createElement('input');box.type='checkbox';box.dataset.role=role;box.dataset.action=action;box.setAttribute('aria-label',role+' may '+action);row.insertCell().append(box)})});
+ el('matrix').append(table);el('save').disabled=false;el('notice').textContent='Check each allowed action. Every unchecked pair is an explicit denial. Rebuilding the table resets your choices.';
+ }catch(e){el('notice').textContent=e.message}
+};
+el('save').onclick=()=>{const allow=Array.from(el('matrix').querySelectorAll('input:checked'),b=>[b.dataset.role,b.dataset.action]);
+ const url=URL.createObjectURL(new Blob([JSON.stringify({...contract,allow},null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='intent.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+</script></html>
