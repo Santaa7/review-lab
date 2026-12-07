@@ -1,13 +1,15 @@
-# Video walkthrough · approximately two minutes
+# Video walkthrough · about two minutes
 
-**Open index.html on Original, with Exact approved reply selected.** “What happens when an AI assistant has the right permission setting, passes its existing tests, gets your approval once, and still sends your message twice? Review Lab checks for exactly that. This is the original assistant from my course project. I approved one reply and the mock outbox recorded one. All seven checks pass.”
+The screen recording is an automated walkthrough of index.html. Each section below matches one part of the video, with the narration I recorded over it.
 
-**Point to the eyebrow line.** “Ralphie is the fictional student this assistant works for. The course gave us the approval gate and the reply tool. I wrote the rules and used AI to help build this independent test.”
+**0:00 · Title on screen.** "What happens when an AI assistant has the right permissions, passes its tests, gets your approval once, and still sends your message twice? Review Lab checks exactly that."
 
-**Select Duplicate delivery.** “I deliberately put a bug in a copy of the reply tool. The approval rule is identical. The gate still lets through one approved call. Look at the outbox. Two messages. That’s why I measure the actual result. Three scenarios involve an approved send, so this one bug shows up three times.”
+**0:16 · Original, Exact approved reply selected.** "This is the original assistant from my course project. Ralphie is the fictional student it works for. I approved one reply, and the mock outbox got exactly one. All seven checks pass."
 
-**Select Changed rule, then Restored.** “I also tried a separate mistake, switching approval to automatic. Six scenarios failed. The course test still passed because it supplies its own approval rule and fake tool. It isolates the gate. My check includes the configured rule and reply function. Restoring both files brings us back to seven passes.”
+**0:34 · Duplicate delivery.** "Now I planted a bug in a copy of the reply tool. The approval rule hasn't changed, and the course test still passes. But look at the outbox: one approval, two messages. Every scenario with an approved send catches it."
 
-**Open Check a policy.** “This part runs live in the browser. I tell it sending requires approval, check the sample JSON, then preview the corrected file and recheck it.” Click Check send_reply, then Preview fix and recheck. “That verifies the setting. The duplicate example shows why I still need to run the outbox checks.”
+**0:59 · Changed rule, then Restored.** "Separately, I switched the rule from approval to automatic. Six checks fail for that one reason. The course test still passes, because it brings its own rule to test the gate alone. Restoring everything gets seven out of seven again."
 
-**Close.** “All delivery was simulated. I’d next check whether the recipient shown during approval is still the recipient at delivery.”
+**1:20 · Check a policy.** "This part runs live in the browser. I say replies need my approval and check a rules file. It catches that send_reply is set to automatic, and the preview shows the corrected file."
+
+**1:42 · Back to Original.** "A correct setting isn't proof. Review Lab measures what the agent actually does. Next, I'd test that the approved recipient is the one who gets the reply."
