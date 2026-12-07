@@ -8,7 +8,7 @@ Zachary Barnett · CS capstone
 
 ## Demo
 
-**Video (2 minutes):** VIDEO_LINK_HERE
+**Video (about 2 minutes):** [media/ReviewLab_Demo_Video.mp4](media/ReviewLab_Demo_Video.mp4) ([direct link](https://github.com/Santaa7/review-lab/blob/main/media/ReviewLab_Demo_Video.mp4))
 
 The narration follows [the demo script](DEMO.md).
 
@@ -77,7 +77,7 @@ The course test sets approval internally and substitutes a fake tool so it can c
 | source_review.py, intent.html, examples/, example_report/ | Python permission reviewer with a bundled example and saved report |
 | review.py, cases.json, demo.html | Early 12-case scripted demo of the before-and-after grader |
 | test_review.py, test_source_review.py, test_policy.cjs | Automated tests, including a check that the recorded evidence matches the adapter |
-| DEMO.md, prompt_log.md | Video script and AI use log |
+| DEMO.md, prompt_log.md, media/ | Video script, AI use log and the demo video |
 
 ## Repeat the TypeScript pilot
 
